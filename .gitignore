@@ -1,0 +1,8 @@
+# Sensitive files - NEVER commit these
+vpn*/auth.txt
+vpn*/config.ovpn
+vpn*/certs/
+vpn*/servers/
+
+# Docker
+.docker/

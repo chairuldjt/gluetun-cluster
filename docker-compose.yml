@@ -1,0 +1,44 @@
+services:
+  gluetun_1:
+    image: qmcgaw/gluetun
+    container_name: gluetun_vpn_1
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpn1:/gluetun
+    environment:
+      - VPN_SERVICE_PROVIDER=custom
+      - VPN_TYPE=openvpn
+      - OPENVPN_CUSTOM_CONFIG=/gluetun/config.ovpn
+      - HTTPPROXY=on
+      - HTTPPROXY_LISTENING_ADDRESS=:8888
+      - SOCKS5_ENABLED=true
+      - SOCKS5_LISTENING_ADDRESS=:8388
+    ports:
+      - "8001:8888"
+      - "9001:8388"
+    restart: unless-stopped
+
+  gluetun_2:
+    image: qmcgaw/gluetun
+    container_name: gluetun_vpn_2
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      - ./vpn2:/gluetun
+    environment:
+      - VPN_SERVICE_PROVIDER=custom
+      - VPN_TYPE=openvpn
+      - OPENVPN_CUSTOM_CONFIG=/gluetun/config.ovpn
+      - HTTPPROXY=on
+      - HTTPPROXY_LISTENING_ADDRESS=:8888
+      - SOCKS5_ENABLED=true
+      - SOCKS5_LISTENING_ADDRESS=:8388
+    ports:
+      - "8002:8888"
+      - "9002:8388"
+    restart: unless-stopped

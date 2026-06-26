@@ -1,0 +1,29 @@
+client
+dev tun
+proto udp
+remote SERVER_IP PORT
+resolv-retry infinite
+nobind
+persist-key
+persist-tun
+remote-cert-tls server
+auth SHA512
+cipher AES-256-CBC
+verb 3
+auth-user-pass /gluetun/auth.txt
+
+<ca>
+----- PASTE CA CERTIFICATE HERE -----
+</ca>
+
+<cert>
+----- PASTE CLIENT CERTIFICATE HERE -----
+</cert>
+
+<key>
+----- PASTE PRIVATE KEY HERE -----
+</key>
+
+<tls-crypt>
+----- PASTE TLS-CRYPT KEY HERE (if needed) -----
+</tls-crypt>
